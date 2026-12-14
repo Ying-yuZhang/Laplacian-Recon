@@ -35,8 +35,8 @@ for l=1:5
         % Accurate integration of the equation
         options = odeset('abstol',1e-12,'reltol',1e-12);
         [EdgeList, TriangleList] = convert_to_list(A, B);
-        EdgeList0=[1 1; 2 2];
-        TriangleList0=[1 1 1; 2 2 2];
+        EdgeList0=zeros(0,2);
+        TriangleList0=zeros(0,3);
 
         [T,Xm]=ode45(@(t,x) SIS_hoi2(t,x,EdgeList,TriangleList,omega,alpha,0),T,X0,options);
         X00=Xm(end,:);
@@ -67,7 +67,7 @@ for l=1:5
         cut=0.01;                   %邻接矩阵截断阈值
         order=2;                    %最高阶数
         delta=0.002;
-        init_alpha=Init_alpha_SC(X_score,order,cut); %估计的初始耦合强度
+        init_alpha=Init_alpha_SC(X_score,order,cut,0:0.005:5);
 
         G = Extract_simplex(X_score,ite_num,init_alpha,delta,cut,order);
 

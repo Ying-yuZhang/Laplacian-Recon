@@ -1,6 +1,6 @@
 name=char('ERHG_100_6_2','SWHG_100_6_2','SFHG_100_6_2','high_school','InVS13');
 idlen=size(name,1);
-% perfor=zeros(9,5,idlen,5);
+perfor=zeros(9,5,idlen,5);
 rng(42);
 
 for l=1:5
@@ -34,8 +34,8 @@ for l=1:5
         % Accurate integration of the equation
         options = odeset('abstol',1e-12,'reltol',1e-12);
         [EdgeList, TriangleList] = convert_to_list(A, B);
-        EdgeList0=[1 1; 2 2];
-        TriangleList0=[1 1 1; 2 2 2];
+        EdgeList0=zeros(0,2);
+        TriangleList0=zeros(0,3);
 
         [T,Xm]=ode45(@(t,x) SIS_hoi2(t,x,EdgeList,TriangleList,omega,alpha,0),T,X0,options);
         X00=Xm(end,:);
@@ -64,7 +64,7 @@ for l=1:5
         cut=0.01;                   %邻接矩阵截断阈值
         order=2;                    %最高阶数
         delta=0.002;
-        init_alpha=Init_alpha(X_score,order,cut);%[0.3 0.7];
+        init_alpha=Init_alpha(X_score,order,cut,0:0.005:5);
         G = Extract_hypergraph(X_score,ite_num,init_alpha,delta,cut,order);
 
         %对比算法this
